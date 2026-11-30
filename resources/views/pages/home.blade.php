@@ -12,7 +12,7 @@
 <link rel='stylesheet' id='widget-accordion-css' href='{{ asset('assets/css/widget-accordion.min.css') }}' media='all' />
 <link rel='stylesheet' id='widget-image-gallery-css' href='{{ asset('assets/css/widget-image-gallery.min.css') }}' media='all' />
 <link rel='stylesheet' id='widget-nested-tabs-css' href='{{ asset('assets/css/widget-nested-tabs.min.css') }}' media='all' />
-<link rel='stylesheet' id='elementor-post-593-css' href='{{ asset('assets/css/post-593.css?v=301126') }}' media='all' />
+<link rel='stylesheet' id='elementor-post-593-css' href='{{ asset('assets/css/post-593.css?v=1126') }}' media='all' />
 @endpush
 
 {{-- og:* và twitter:* do partials/social-meta lo, ở đây chỉ khai nội dung.
