@@ -7,11 +7,11 @@
 <link rel="stylesheet" id="flatpickr-css" href="{{ asset('assets/css/flatpickr-dark.css') }}" media="all" />
 <link rel='stylesheet' id='widget-divider-css' href='{{ asset('assets/css/widget-divider.min.css') }}' media='all' />
 <link rel='stylesheet' id='widget-video-css' href='{{ asset('assets/css/widget-video.min.css') }}' media='all' />
-<link rel='stylesheet' id='elementor-post-85-css' href='{{ asset('assets/css/post-85.css') }}' media='all' />
+<link rel='stylesheet' id='elementor-post-85-css' href='{{ asset('assets/css/post-85.css?v=1.1') }}' media='all' />
 @endpush
 
 @section('meta_description', 'Book a tattoo appointment at Crimson Ink Hanoi. Send us your idea, pick an artist and a date, and we will confirm pricing before you arrive.')
-@section('og_image', asset('assets/images/tattoo-artist-3.jpg'))
+@section('og_image', asset('assets/images/crimsontattoo_bg.jpg'))
 
 @section('head')
 <link rel="canonical" href="{{ route('page.contact-us') }}" />

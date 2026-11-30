@@ -5,11 +5,11 @@
 
 @push('styles')
 <link rel='stylesheet' id='widget-divider-css' href='{{ asset('assets/css/widget-divider.min.css') }}' media='all' />
-<link rel='stylesheet' id='elementor-post-76-css' href='{{ asset('assets/css/post-76.css') }}' media='all' />
+<link rel='stylesheet' id='elementor-post-76-css' href='{{ asset('assets/css/post-76.css?v=1.1') }}' media='all' />
 @endpush
 
 @section('meta_description', 'Browse real tattoos done at Crimson Ink in Hanoi — fineline, blackwork, realism, Japanese, lettering and more, grouped by style.')
-@section('og_image', asset('assets/images/tattoo-gallery-2.jpg'))
+@section('og_image', asset('assets/images/crimsontattoo_bg.jpg'))
 
 @section('head')
 <link rel="canonical" href="{{ route('page.gallery') }}" />

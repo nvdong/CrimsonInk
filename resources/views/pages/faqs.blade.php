@@ -8,11 +8,11 @@
 <link rel='stylesheet' id='swiper-css' href='{{ asset('assets/css/swiper.min.css') }}' media='all' />
 <link rel='stylesheet' id='e-swiper-css' href='{{ asset('assets/css/e-swiper.min.css') }}' media='all' />
 <link rel='stylesheet' id='widget-image-gallery-css' href='{{ asset('assets/css/widget-image-gallery.min.css') }}' media='all' />
-<link rel='stylesheet' id='elementor-post-226-css' href='{{ asset('assets/css/post-226.css') }}' media='all' />
+<link rel='stylesheet' id='elementor-post-226-css' href='{{ asset('assets/css/post-226.css?v=1.1') }}' media='all' />
 @endpush
 
 @section('meta_description', 'Tattoo FAQs for visitors to Hanoi: how to book, what a session costs, pain, hygiene, healing time and aftercare — answered by the Crimson Ink artists.')
-@section('og_image', asset('assets/images/tattoo-artist-2.jpg'))
+@section('og_image', asset('assets/images/crimsontattoo_bg.jpg'))
 @section('og_type', 'article')
 
 @section('head')
