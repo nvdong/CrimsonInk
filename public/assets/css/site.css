@@ -1428,6 +1428,32 @@ body.ci-lightbox-open { overflow: hidden; }
     text-align: center;
 }
 
+/* Dòng nhỏ phía trên tiêu đề hero.
+   Giữ thông số chữ của .ci-page__eyebrow nhưng KHÔNG dùng màu #a20000 của nó:
+   màu đó sinh ra cho nền phẳng #101010, đặt lên ảnh hero đã phủ tối thì chìm
+   hẳn, không đọc nổi. Dùng #e52222 (đã có sẵn trong bảng màu) kèm bóng chữ để
+   tách khỏi mọi vùng ảnh phía sau. */
+.ci-page-hero__eyebrow {
+    margin: 0 0 14px;
+    color: #e52222;
+    font-family: "Work Sans", Sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .9);
+}
+
+/* Chữ nhấn màu đỏ trong tiêu đề hero, giống .ci-page__title span */
+.ci-page-hero__title span { color: var(--e-global-color-accent, #a20000); }
+
+/* .ci-page mặc định chừa 100px phía trên cho tiêu đề. Khi đã có hero ở trên
+   thì khoảng đó thành hụt hẫng — chỉ bớt trong trường hợp này, không đụng
+   .ci-page của trang chi tiết artist. */
+.ci-page--after-hero {
+    padding-top: 60px;
+}
+
 .ci-page-hero__title {
     margin: 0;
     color: var(--e-global-color-39cd785, #fff);
