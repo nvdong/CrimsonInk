@@ -248,6 +248,9 @@ class PageController extends Controller
         return view('pages.tattoo-styles.index', compact('page','tattooStyles'));
     }
 
+    /** Số phong cách khác hiện ở cuối trang chi tiết. */
+    const RELATED_STYLE_COUNT = 8;
+
     public function tattooStyle(string $slug): View
     {
         $style = TattooStyle::active()->where('slug', $slug)->first();
@@ -256,7 +259,17 @@ class PageController extends Controller
             throw new NotFoundHttpException();
         }
         $medias = Media::active()->where('tattoo_style_id', $style->id)->ordered()->get();
-        return view('pages.tattoo-styles.show', compact('style', 'medias'));
+
+        /* 17 trang phong cách hiện không trỏ sang nhau một liên kết nào — lối
+           duy nhất ra khỏi trang là nút đặt lịch. Với Google đó là 17 ngõ cụt,
+           còn khách xem xong một style cũng không biết đi tiếp đâu. */
+        $relatedStyles = TattooStyle::active()
+            ->where('id', '!=', $style->id)
+            ->ordered()
+            ->take(self::RELATED_STYLE_COUNT)
+            ->get();
+
+        return view('pages.tattoo-styles.show', compact('style', 'medias', 'relatedStyles'));
     }
 
     public function artists(): View

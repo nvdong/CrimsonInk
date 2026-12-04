@@ -16,6 +16,9 @@ class Kernel extends HttpKernel
     protected $middleware = [
         // \App\Http\Middleware\TrustHosts::class,
         \App\Http\Middleware\TrustProxies::class,
+        // Gộp /index.php và URL thừa dấu / cuối về một địa chỉ duy nhất.
+        // Đặt toàn cục để bắt cả những đường dẫn không khớp route nào.
+        \App\Http\Middleware\CanonicalUrl::class,
         \Fruitcake\Cors\HandleCors::class,
         \App\Http\Middleware\CheckForMaintenanceMode::class,
         \Illuminate\Foundation\Http\Middleware\ValidatePostSize::class,

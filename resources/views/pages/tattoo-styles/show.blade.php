@@ -37,6 +37,16 @@
 				<div class="e-con-inner">
 					<div class="elementor-element elementor-element-de23025 e-con-full e-flex e-con e-child" data-id="de23025" data-element_type="container" data-e-type="container">
 
+						{{-- Breadcrumb: khớp với node BreadcrumbList mà partials/schema
+						     đã phát ra cho route này, và cho khách một đường lùi. --}}
+						<nav class="ci-style-crumbs" aria-label="Breadcrumb">
+							<a href="{{ route('page.home') }}">Home</a>
+							<span aria-hidden="true">/</span>
+							<a href="{{ route('page.tattoo-styles') }}">Tattoo Styles</a>
+							<span aria-hidden="true">/</span>
+							<span aria-current="page">{{ $style->name }}</span>
+						</nav>
+
 						<div class="elementor-element elementor-element-63872be elementor-widget-divider--view-line_text elementor-widget-divider--element-align-center elementor-widget elementor-widget-divider" data-id="63872be" data-element_type="widget" data-e-type="widget" data-widget_type="divider.default">
 							<div class="elementor-widget-container">
 								<div class="elementor-divider">
@@ -107,7 +117,7 @@
 			</div>
 			@endif
 
-		<div class="elementor-element elementor-element-973e1cd ci-btn ci-tattoo-style__cta elementor-align-center elementor-widget elementor-widget-button" data-id="ci-btn-instagram" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+		<div class="elementor-element elementor-element-973e1cd ci-btn ci-tattoo-style__cta elementor-align-center elementor-widget elementor-widget-button" data-id="ci-btn-instagram" data-element_type="widget" data-e-type="widget" data-widget_type="button.default" style="margin-block-end: 0;">
 			<div class="elementor-widget-container">
 				<div class="elementor-button-wrapper">
 					<a class="elementor-button elementor-button-link elementor-size-sm" href="{{ route('page.contact-us',['style_id'=>$style->id]) }}" target="_blank" rel="nofollow noopener">
@@ -119,6 +129,21 @@
 			</div>
 		</div>
 				
+		@if (! empty($relatedStyles) && $relatedStyles->isNotEmpty())
+		<section class="ci-related-styles">
+			<div class="ci-related-styles__inner">
+				<h2 class="ci-related-styles__title">Other Tattoo Styles at Crimson Ink</h2>
+				<ul class="ci-related-styles__list">
+					@foreach ($relatedStyles as $khac)
+						<li><a href="{{ $khac->url }}">{{ $khac->name }}</a></li>
+					@endforeach
+				</ul>
+				<p class="ci-related-styles__all">
+					<a href="{{ route('page.tattoo-styles') }}">See all tattoo styles</a>
+				</p>
+			</div>
+		</section>
+		@endif
 
 		</div>
 	</div>
