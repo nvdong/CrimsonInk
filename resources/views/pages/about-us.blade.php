@@ -68,41 +68,24 @@
 							{!! $page->body !!}
 						</div>
 					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	{{-- <div class="elementor-element elementor-element-ada4f72 e-flex e-con-boxed e-con e-parent elementor-aboutUs" data-id="ada4f72" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-		<div class="e-con-inner">
-			<div class="elementor-element elementor-element-fa41fb4 gallery-spacing-custom elementor-widget elementor-widget-image-gallery" data-id="fa41fb4" data-element_type="widget" data-e-type="widget" data-widget_type="image-gallery.default">
-				<div class="elementor-widget-container">
-					<div class="elementor-image-gallery">
-						<div id='gallery-1' class='gallery galleryid-606 gallery-columns-4 gallery-size-full'>
-							@foreach ($gallery as $item)
-								@php $src = $item->path ? asset($item->path) : null; @endphp
-								@continue (! $src)
 
-								<figure class='gallery-item'>
-									<div class='gallery-icon portrait'>
-										<a href='{{ $src }}'
-											data-ci-lightbox
-											data-ci-type="{{ $item->type }}"
-											data-elementor-open-lightbox="no"
-											aria-label="{{ $item->alt ?: 'CrimsonInk Tattoo Studio' }}">
-											<img decoding="async" width="600" height="900" src="{{ $src }}"
-												class="attachment-full size-full"
-												alt="{{ $item->alt ?: 'CrimsonInk Tattoo Studio' }}"
-												loading="lazy" />
-										</a>
-									</div>
-								</figure>
-							@endforeach
+					<div class="elementor-element ci-btn elementor-align-center elementor-widget elementor-widget-button _padding_top_10" data-id="ci-btn-book" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+						<div class="elementor-widget-container">
+							<div class="elementor-button-wrapper">
+								<a class="elementor-button elementor-button-link elementor-size-sm" href="{{ route('page.contact-us') }}">
+									<span class="elementor-button-content-wrapper">
+										<span class="elementor-button-icon"><svg aria-hidden="true" class="e-font-icon-svg e-far-arrow-alt-circle-right" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M504 256C504 119 393 8 256 8S8 119 8 256s111 248 248 248 248-111 248-248zm-448 0c0-110.5 89.5-200 200-200s200 89.5 200 200-89.5 200-200 200S56 366.5 56 256zm72 20v-40c0-6.6 5.4-12 12-12h116v-67c0-10.7 12.9-16 20.5-8.5l99 99c4.7 4.7 4.7 12.3 0 17l-99 99c-7.6 7.6-20.5 2.2-20.5-8.5v-67H140c-6.6 0-12-5.4-12-12z"></path></svg></span>
+										<span class="elementor-button-text">MAKE AN APPOINTMENT</span>
+									</span>
+								</a>
+							</div>
 						</div>
 					</div>
 				</div>
 			</div>
 		</div>
-	</div> --}}
+	</section>
+	
 </div>
 
 @include('partials.lightbox')
