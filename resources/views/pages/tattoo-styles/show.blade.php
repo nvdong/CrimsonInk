@@ -1,16 +1,13 @@
 @extends('layouts.app')
 
 @section('title', $style->meta_title ?: $style->name.' Tattoos | Crimson Ink Tattoo Studio')
-@section('body_class', 'wp-singular page-template-default page page-id-681 page-child parent-pageid-806 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor ehf-header ehf-footer ehf-template-hello-elementor ehf-stylesheet-hello-elementor hello-elementor-default elementor-default elementor-kit-6 elementor-page elementor-page-681')
+@section('body_class', 'wp-singular page-template-default page page-id-681 page-child parent-pageid-806 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor ehf-header ehf-footer ehf-template-hello-elementor ehf-stylesheet-hello-elementor hello-elementor-default elementor-default elementor-kit-6 elementor-page elementor-page-681 ci-dark-page')
 
 @push('styles')
 <link rel='stylesheet' id='widget-divider-css' href='{{ asset('assets/css/widget-divider.min.css') }}' media='all' />
 <link rel='stylesheet' id='elementor-post-681-css' href='{{ asset('assets/css/post-681.css') }}' media='all' />
 @endpush
 
-{{-- Thứ tự lấy mô tả: meta_description nhập trong admin -> excerpt -> câu
-     sinh sẵn theo tên style. Không trang nào được ra Google mà thiếu mô tả,
-     vì khi thiếu Google tự cắt một đoạn bất kỳ trong trang. --}}
 @php
     $moTaStyle = trim(strip_tags((string) $style->meta_description))
         ?: trim(strip_tags((string) $style->excerpt))

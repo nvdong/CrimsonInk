@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Tattoo Styles in Hanoi – Explore Every Art Style | Crimson Tattoo')
-@section('body_class', 'wp-singular page-template-default page page-id-806 page-parent wp-custom-logo wp-embed-responsive wp-theme-hello-elementor ehf-header ehf-footer ehf-template-hello-elementor ehf-stylesheet-hello-elementor hello-elementor-default elementor-default elementor-kit-6 elementor-page elementor-page-806')
+@section('body_class', 'wp-singular page-template-default page page-id-806 page-parent wp-custom-logo wp-embed-responsive wp-theme-hello-elementor ehf-header ehf-footer ehf-template-hello-elementor ehf-stylesheet-hello-elementor hello-elementor-default elementor-default elementor-kit-6 elementor-page elementor-page-806 ci-dark-page')
 
 @push('styles')
 <link rel='stylesheet' id='widget-divider-css' href='{{ asset('assets/css/widget-divider.min.css') }}' media='all' />

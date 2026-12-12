@@ -2243,7 +2243,8 @@ body.ci-dark-page { background-color: #000; }
    ------------------------------------------------------------------ */
 .ci-homefaq {
     padding: 90px 20px 100px;
-    background-color: #0d0d0d;
+    /* Dung token den chung cua site, khong de ma mau rieng */
+    background-color: var(--e-global-color-182e802, #101010);
 }
 
 .ci-homefaq__inner {
@@ -2399,7 +2400,6 @@ body.ci-dark-page { background-color: #000; }
 
 .ci-related-styles {
     padding: 20px 20px 10px;
-    background-color: var( --e-global-color-primary );
 }
 
 .ci-related-styles__inner {
@@ -2463,3 +2463,28 @@ body.ci-dark-page { background-color: #000; }
     .ci-related-styles__title { font-size: 22px; }
     .ci-related-styles__list a { padding: 8px 14px; font-size: 14px; }
 }
+
+.elementor-593 .elementor-element.elementor-element-b39e206:not(.elementor-motion-effects-element-type-background),
+.elementor-593 .elementor-element.elementor-element-2a2e487:not(.elementor-motion-effects-element-type-background),
+.elementor-806 .elementor-element.elementor-element-bf4c6eb:not(.elementor-motion-effects-element-type-background),
+.elementor-806 .elementor-element.elementor-element-973e1cd:not(.elementor-motion-effects-element-type-background),
+.elementor-681 .elementor-element.elementor-element-bf4c6eb:not(.elementor-motion-effects-element-type-background),
+.elementor-681 .elementor-element.elementor-element-973e1cd:not(.elementor-motion-effects-element-type-background) {
+    background-color: var(--e-global-color-182e802, #101010);
+}
+
+.ci-style-crumbs {
+    color: #8a8a8a;
+}
+
+.ci-style-crumbs a {
+    color: #cfcfcf;
+}
+
+.ci-style-crumbs a:hover { color: #e52222; }
+
+.ci-related-styles__title {
+    color: var(--e-global-color-39cd785, #fff);
+}
+
+.ci-related-styles__all a { color: #e52222; }
