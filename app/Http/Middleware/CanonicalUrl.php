@@ -39,11 +39,58 @@ class CanonicalUrl
 
         $moi = $this->chuanHoa($duong);
 
+        /*
+         | Ép về host không có www.
+         |
+         | Trước đây www.crimsontattoo.com trả thẳng 200 chứ không chuyển
+         | hướng, và tệ hơn là thẻ canonical tự trỏ về chính bản www — vì
+         | route() dựng URL theo host của request. Kết quả: Google thấy hai
+         | bản sao hoàn chỉnh của TOÀN BỘ website, mỗi bản tự khai mình là
+         | bản chuẩn. Chặn ở đây thì bản www không bao giờ render, nên lỗi
+         | canonical cũng hết theo.
+         |
+         | Đổi host thì Location bắt buộc phải là URL tuyệt đối — khác với
+         | các nhánh còn lại dùng đường dẫn tương đối.
+         */
+        $host = $request->getHost();
+
+        if (stripos($host, 'www.') === 0) {
+            return new RedirectResponse(
+                $this->giaoThuc($request).'://'.substr($host, 4).$moi.$truyVan,
+                301
+            );
+        }
+
         if ($moi !== $duong) {
             return new RedirectResponse($moi.$truyVan, 301);
         }
 
         return $next($request);
+    }
+
+    /**
+     * Giao thức thật của request.
+     *
+     * TrustProxies::$proxies đang để null nên getScheme() có thể trả "http"
+     * dù khách vào bằng https qua Cloudflare. Đọc X-Forwarded-Proto trước để
+     * khỏi đẻ thêm một chặng chuyển hướng http -> https.
+     *
+     * @return string
+     */
+    protected function giaoThuc($request)
+    {
+        $proto = $request->header('X-Forwarded-Proto');
+
+        if ($proto) {
+            // Có thể là danh sách "https,http" khi qua nhiều lớp proxy
+            $proto = trim(explode(',', $proto)[0]);
+
+            if (in_array($proto, ['http', 'https'], true)) {
+                return $proto;
+            }
+        }
+
+        return $request->getScheme();
     }
 
     /**
