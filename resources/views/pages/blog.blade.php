@@ -115,7 +115,7 @@
 			</div>
 
 			<aside class="ci-blog__side">
-				<h2 class="ci-side__title">Lastest post</h2>
+				<h2 class="ci-side__title">Latest post</h2>
 
 				<ul class="ci-side__list">
 					@forelse ($latestPosts as $item)
