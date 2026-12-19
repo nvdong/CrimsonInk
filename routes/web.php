@@ -36,6 +36,7 @@ Route::get('/tattoo/hanoi',            [PageController::class, 'aboutUs'])->name
 Route::get('/faqs',                    [PageController::class, 'faqs'])->name('page.faqs');
 Route::get('/gallery',                 [PageController::class, 'gallery'])->name('page.gallery');
 Route::get('/contact-us',              [PageController::class, 'contactUs'])->name('page.contact-us');
+Route::get('/book-now',                [PageController::class, 'contactUs'])->name('page.book-now');
 Route::get('/blog',                    [PageController::class, 'blog'])->name('page.blog');
 Route::get('/blog/{slug}',             [PageController::class, 'blogPost'])->name('page.blog.show');
 
