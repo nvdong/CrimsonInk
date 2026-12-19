@@ -57,7 +57,7 @@
 				     ẩn (class ci-toc--empty) chứ không để lại hộp rỗng. --}}
 				<div class="ci-toc ci-toc--empty" id="ci-toc">
 					<button class="ci-toc__head" type="button" aria-expanded="true" aria-controls="ci-toc-list">
-						<span>Mục lục</span>
+						<span>Table of Contents</span>
 						<svg class="ci-toc__caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
 					</button>
 					<ol class="ci-toc__list" id="ci-toc-list"></ol>
